@@ -1,0 +1,8 @@
+# AI use reservation for neilbeckwith.github.io and its project sites.
+# No AI training, fine-tuning, distillation, synthetic data generation,
+# or text and data mining by any party without prior written permission
+# from Neil Beckwith. Search indexing is governed by robots.txt.
+# Full notice: NOTICE.md in each repository.
+
+User-Agent: *
+Disallow: /
