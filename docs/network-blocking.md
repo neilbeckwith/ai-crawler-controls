@@ -47,7 +47,7 @@ The table hooks host input only. Forwarded traffic, containers behind NAT,
 and reverse proxies need controls at their actual ingress point. Rollback:
 
 ```bash
-sudo nft delete table inet anthropox_anthropic
+sudo nft delete table inet ai_crawler_controls_anthropic
 ```
 
 Persistence belongs in the host's existing nftables configuration after any

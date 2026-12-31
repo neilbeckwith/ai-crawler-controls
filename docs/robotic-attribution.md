@@ -15,10 +15,10 @@ At inspection on 2026-12-31:
   closed unmerged Gcore pull request
 - Licence: none detected in current or pre-removal tree
 
-Because no licence was granted, Anthropox copies no upstream code or prose.
+Because no licence was granted, AI Crawler Controls copies no upstream code or prose.
 Network facts and functional concepts were regenerated from primary sources:
 ARIN, RIPEstat, and Anthropic publications. The updater, export rendering,
-profiles, documentation, and hosted-browser coverage are fresh Anthropox work.
+profiles, documentation, and hosted-browser coverage are fresh AI Crawler Controls work.
 Attribution to LEXUGE/robotic is retained here for the network-blocking
 concept and source-selection lead.
 
@@ -28,6 +28,6 @@ Robotic is network software, not an embodied robot. Its relevance to a
 future robot or sensor platform is boundary control: decide which external
 services can reach the device, which destinations receive sensor data, which
 agent browsers can fetch local interfaces, and how a human operator revokes
-access. Anthropox therefore treats network blocking as one layer beside
+access. AI Crawler Controls therefore treats network blocking as one layer beside
 device identity, signed software, local-first storage, egress allowlists,
 physical controls, and an operator kill switch.
