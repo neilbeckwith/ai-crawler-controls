@@ -1,4 +1,4 @@
-# Anthropox quiz plan
+# AI Crawler Controls quiz plan
 
 Prepared companion for GitHub Pages approval. No live quiz, counter, or
 Turnstile widget has been created in this package.

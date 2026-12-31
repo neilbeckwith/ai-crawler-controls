@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 scripts/update_anthropic_networks.py
           python3 scripts/update_anthropic_networks.py --check
-          python3 scripts/audit_anthropox.py .
+          python3 scripts/audit_ai_crawler_controls.py .
       - name: Commit changed exports
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}

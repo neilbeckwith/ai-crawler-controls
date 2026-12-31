@@ -1,17 +1,14 @@
-# Anthropox
+# AI Crawler Controls
 
-**Anthropox:** a human-caused outbreak of surveillance anxiety, treated with
-checklists, crawler controls, and evidence.
+AI Crawler Controls is a layered crawler-governance toolkit for GitHub
+repositories and websites. It compiles practical AI-training and
+content-control measures, with a worked Anthropic example covering crawlers,
+hosted-agent traffic, known source networks, and training controls. The same
+controls apply across AI training crawlers.
 
-Anthropox compiles practical anti-AI-training and content-control measures for
-GitHub and websites, focused on Anthropic crawlers, hosted-agent traffic,
-known source networks, and AI training controls.
-The same controls apply across AI training crawlers.
-
-No spying claim appears here. Public content can be viewed, copied, quoted,
-archived, and scraped. Controls reduce exposure, state permission boundaries,
-and improve provenance. No control guarantees exclusion from every dataset or
-model.
+Public content can be viewed, copied, quoted, archived, and scraped. Controls
+reduce exposure, state permission boundaries, and improve provenance. No
+control guarantees exclusion from every dataset or model.
 
 ## What each control does
 
@@ -36,7 +33,7 @@ model.
 - [GitHub checklist](checklists/github.md)
 - [Website checklist](checklists/website.md)
 - [Templates](templates/)
-- [Audit script](scripts/audit_anthropox.py)
+- [Audit script](scripts/audit_ai_crawler_controls.py)
 - [Quiz plan](quiz/README.md)
 - [Sources](docs/sources.md)
 
@@ -50,7 +47,7 @@ model.
 6. Run audit script against a local repository.
 
 ```bash
-python3 scripts/audit_anthropox.py /path/to/repository
+python3 scripts/audit_ai_crawler_controls.py /path/to/repository
 ```
 
 ## Rights
