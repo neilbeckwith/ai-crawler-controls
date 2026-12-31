@@ -5,8 +5,11 @@ on:
     - cron: "17 3 * * 1"
   workflow_dispatch:
 
+# Least privilege: push the update branch and open its pull request.
+# Nothing here can push to the protected default branch.
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-anthropic-networks
@@ -20,6 +23,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
@@ -28,15 +32,50 @@ jobs:
           python3 scripts/update_anthropic_networks.py
           python3 scripts/update_anthropic_networks.py --check
           python3 scripts/audit_ai_crawler_controls.py .
-      - name: Commit changed exports
+      - name: Open pull request with changed exports
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_BRANCH: chore/update-anthropic-networks
         run: |
           git add -- data network
           if git diff --cached --quiet; then
+            echo "No export changes; no pull request needed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$UPDATE_BRANCH"
           git commit -m "Update Anthropic network exports"
-          git push origin "HEAD:$DEFAULT_BRANCH"
+          # Fixed bot-owned branch: a later run refreshes the same open
+          # pull request instead of opening a duplicate. The lease guards
+          # against overwriting a branch that moved since it was fetched.
+          if git ls-remote --exit-code --heads origin "$UPDATE_BRANCH" >/dev/null; then
+            git fetch --no-tags origin \
+              "refs/heads/$UPDATE_BRANCH:refs/remotes/origin/$UPDATE_BRANCH"
+            remote_sha="$(git rev-parse "refs/remotes/origin/$UPDATE_BRANCH")"
+            git push \
+              --force-with-lease="refs/heads/$UPDATE_BRANCH:$remote_sha" \
+              origin "HEAD:refs/heads/$UPDATE_BRANCH"
+          else
+            git push origin "HEAD:refs/heads/$UPDATE_BRANCH"
+          fi
+          existing_pr="$(gh pr list \
+            --head "$UPDATE_BRANCH" \
+            --base "$DEFAULT_BRANCH" \
+            --state open \
+            --json url \
+            --jq '.[0].url // empty')"
+          if [ -n "$existing_pr" ]; then
+            echo "Updated existing pull request: $existing_pr"
+            exit 0
+          fi
+          gh pr create \
+            --base "$DEFAULT_BRANCH" \
+            --head "$UPDATE_BRANCH" \
+            --title "Update Anthropic network exports" \
+            --body "Automated weekly refresh of the Anthropic network exports.
+
+          The refresh, \`--check\` verification, and audit script passed in the workflow run that opened this pull request. Review the export diff and merge manually.
+
+          This branch is bot-owned: later weekly runs refresh this same pull request instead of opening duplicates, so do not push manual commits to it."
